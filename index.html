@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>客服话术宝典</title>
+<meta name="theme-color" content="#1f5fe0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="话术宝典">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="app-icon.png">
+<link rel="manifest" href='data:application/json,{"name":"客服话术宝典","short_name":"话术宝典","start_url":".","display":"standalone","background_color":"%23f2f4f8","theme_color":"%231f5fe0","icons":[{"src":"app-icon.png","sizes":"512x512","type":"image/png"}]}'>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --brand:#1f5fe0; --brand-2:#3b82f6; --brand-soft:#eef4ff;
+  --bg:#f2f4f8; --card:#fff; --ink:#16203a; --ink-2:#33405c; --muted:#7c879e;
+  --line:#e8ecf4; --ok:#0ea36b; --warn:#c2410c; --radius:16px;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px; line-height:1.7; -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(72px + var(--safe-b));
+}
+button{font-family:inherit;border:0;background:none;color:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+.app{max-width:760px;margin:0 auto;position:relative}
+
+/* ===== 顶部栏 ===== */
+.header{
+  position:sticky;top:0;z-index:60;
+  background:linear-gradient(180deg,#ffffff 0%,#ffffff 82%,rgba(255,255,255,.92) 100%);
+  border-bottom:1px solid var(--line);
+  padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;
+  display:flex;align-items:center;gap:10px;
+}
+.h-logo{width:34px;height:34px;border-radius:10px;object-fit:cover;flex:0 0 auto;box-shadow:0 2px 6px rgba(31,95,224,.22)}
+.h-txt{flex:1;min-width:0}
+.h-title{display:block;font-size:16.5px;font-weight:700;letter-spacing:.2px;line-height:1.3}
+.h-sub{display:block;font-size:11.5px;color:var(--muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h-btn{
+  flex:0 0 auto;height:32px;padding:0 13px;border-radius:999px;font-size:13px;font-weight:600;
+  border:1px solid var(--brand);color:var(--brand);background:#fff;display:flex;align-items:center;gap:4px;
+}
+.h-btn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+/* ===== 搜索 ===== */
+.searchbar{padding:10px 16px 2px}
+.searchbar .box{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 12px;height:42px}
+.searchbar input{flex:1;border:0;outline:0;background:transparent;font-size:15px;color:var(--ink);min-width:0}
+.searchbar input::placeholder{color:#a9b2c6}
+.s-clear{font-size:12px;color:var(--muted);padding:4px 6px}
+
+/* ===== 板块切换 ===== */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;height:32px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid var(--line);
+  font-size:13px;color:var(--ink-2);display:flex;align-items:center;gap:5px;white-space:nowrap;
+}
+.chip b{font-weight:600}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip .n{font-size:11px;opacity:.65}
+
+/* ===== 内容区 ===== */
+.content{padding:6px 12px 20px}
+.sec-head{display:flex;align-items:baseline;gap:8px;padding:16px 4px 8px}
+.sec-head h2{margin:0;font-size:14px;font-weight:700;color:var(--ink);letter-spacing:.3px}
+.sec-head .cnt{font-size:11.5px;color:var(--muted)}
+.sec-note{
+  margin:2px 4px 8px;padding:8px 11px;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;
+  font-size:12.5px;color:#9a3412;
+}
+.intro{
+  margin:4px 4px 6px;padding:12px 14px;border-radius:14px;color:#fff;
+  background:linear-gradient(135deg,#1f5fe0,#3b82f6 60%,#60a5fa);
+  box-shadow:0 6px 18px rgba(31,95,224,.22);
+}
+.intro .t{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;opacity:.9;margin-bottom:4px}
+.intro p{margin:0;font-size:13.5px;line-height:1.72;font-weight:500}
+
+.card{
+  background:var(--card);border-radius:var(--radius);padding:13px 14px 11px;margin:10px 0;
+  box-shadow:0 1px 2px rgba(16,30,70,.05),0 1px 12px rgba(16,30,70,.03);
+  border:1px solid rgba(232,236,244,.9);
+}
+.card-h{display:flex;align-items:flex-start;gap:8px;margin-bottom:6px}
+.dot{width:3px;border-radius:3px;background:linear-gradient(180deg,var(--brand),#7fb0ff);flex:0 0 auto;align-self:stretch;margin-top:2px}
+.card-h h3{margin:0;font-size:15px;font-weight:700;line-height:1.5;color:var(--ink);flex:1;min-width:0}
+.card .body p{margin:0 0 6px;font-size:15px;line-height:1.78;color:var(--ink-2);word-break:break-word}
+.card .body p:last-child{margin-bottom:0}
+.card .body p.sub{
+  font-size:12px;font-weight:600;color:#8b94a7;margin:10px 0 5px;padding:3px 9px;
+  background:#f5f7fa;border:1px dashed #dfe4ed;border-radius:6px;
+  display:table;max-width:100%;line-height:1.5;
+}
+.card .body p.sub .tg{
+  display:inline-block;font-size:10px;font-weight:700;color:#98a2b3;background:#e9edf4;
+  border-radius:4px;padding:0 4px;margin-right:5px;vertical-align:1px;
+}
+.blk{margin-bottom:9px}
+.blk:last-child{margin-bottom:0}
+.blk p.sub{margin-top:0}
+.pcopy{
+  float:right;margin:1px 0 4px 9px;height:23px;padding:0 9px;border-radius:7px;line-height:21px;
+  background:#eaf3ff;color:var(--brand);border:1px solid #c9ddff;font-size:11.5px;font-weight:600;
+}
+.pcopy:active{background:var(--brand);color:#fff;border-color:var(--brand)}
+body.editing .pcopy{display:none}
+
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.figs.one{grid-template-columns:1fr}
+figure{margin:0;border-radius:10px;overflow:hidden;background:#f6f8fc;border:1px solid var(--line)}
+figure img{width:100%;height:auto;display:block}
+.fig-wrap{position:relative}
+.icopy{
+  position:absolute;right:6px;bottom:6px;height:26px;padding:0 10px;border-radius:999px;
+  background:rgba(16,24,40,.62);color:#fff;font-size:11px;font-weight:600;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.28);
+}
+.icopy:active{background:var(--brand);border-color:var(--brand)}
+body.editing .icopy{display:none}
+figcaption{font-size:11px;color:var(--muted);padding:4px 6px;text-align:center;line-height:1.4}
+
+.card-f{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+.f-btn{
+  height:30px;padding:0 12px;border-radius:8px;font-size:12.5px;font-weight:600;
+  border:1px solid var(--line);color:var(--ink-2);background:#fff;display:flex;align-items:center;gap:4px;
+}
+.f-btn.pri{color:var(--brand);border-color:#c7d9ff;background:var(--brand-soft)}
+.f-btn.danger{color:#b42318;border-color:#fecdca;background:#fef3f2}
+.f-spacer{flex:1}
+
+mark{background:#fff2a8;color:inherit;border-radius:3px;padding:0 1px}
+.empty{text-align:center;color:var(--muted);font-size:13.5px;padding:40px 0}
+
+/* ===== 我的页 ===== */
+.me{padding:12px 16px 24px}
+.me-card{background:#fff;border-radius:14px;padding:14px;border:1px solid var(--line);margin-bottom:12px}
+.me-card h4{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.4px}
+.stat{display:flex;gap:10px}
+.stat .it{flex:1;background:var(--brand-soft);border-radius:11px;padding:10px 8px;text-align:center}
+.stat .it b{display:block;font-size:19px;color:var(--brand);line-height:1.3}
+.stat .it span{font-size:11.5px;color:var(--muted)}
+.rows{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink);text-align:left;width:100%}
+.row:last-child{border-bottom:0}
+.row .ico{width:26px;height:26px;border-radius:8px;background:var(--brand-soft);display:flex;align-items:center;justify-content:center;font-size:14px;flex:0 0 auto}
+.row .txt{flex:1;min-width:0}
+.row .txt small{display:block;font-size:11.5px;color:var(--muted);line-height:1.4;margin-top:1px}
+.row .arr{color:#c2cad9;font-size:14px}
+.row.danger .ico{background:#fef3f2}
+.row.danger .txt{color:#b42318}
+.row .rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.row .rt b{font-size:14.5px;font-weight:600}
+.row .rt span{font-size:11.5px;color:var(--muted)}
+.rbtn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;
+  padding:7px 11px;font-size:12.5px;font-family:inherit;flex:0 0 auto;
+}
+.rbtn.danger{color:#b42318;border-color:#f4d3cf}
+.pickrow{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 14px;
+  margin-bottom:9px;font-size:15px;color:var(--ink);font-family:inherit;text-align:left;
+}
+.pickrow span{font-size:12px;color:var(--muted);flex:0 0 auto}
+.pickrow.on{border-color:var(--brand-2);background:var(--brand-soft);color:var(--brand);font-weight:600}
+.picktip{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 10px}
+.tips{font-size:12.5px;color:var(--ink-2);line-height:1.85}
+.tips b{color:var(--brand)}
+.tips ol{margin:6px 0 0;padding-left:18px}
+.tips li{margin-bottom:4px}
+
+/* ===== 底部导航 ===== */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:70;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+  display:flex;padding:6px 0 calc(6px + var(--safe-b));
+}
+.tabbar .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;color:#9aa4b8}
+.tabbar .tab span{font-size:10.5px;font-weight:600}
+.tabbar .tab.active{color:var(--brand)}
+.tabbar svg{width:23px;height:23px;display:block}
+
+/* ===== 悬浮按钮 ===== */
+.fab{
+  position:fixed;right:16px;bottom:calc(86px + var(--safe-b));z-index:65;
+  width:54px;height:54px;border-radius:50%;background:var(--brand);color:#fff;
+  box-shadow:0 8px 22px rgba(31,95,224,.4);display:flex;align-items:center;justify-content:center;font-size:26px;
+}
+
+/* ===== 编辑器 ===== */
+.sheet-mask{position:fixed;inset:0;background:rgba(12,20,40,.45);z-index:90;display:none}
+.sheet-mask.on{display:block}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:91;background:#fff;
+  border-radius:18px 18px 0 0;max-height:92vh;display:flex;flex-direction:column;
+  transform:translateY(102%);transition:transform .26s ease;
+  max-width:760px;margin:0 auto;
+}
+.sheet.on{transform:translateY(0)}
+.sheet-h{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.sheet-h b{font-size:15px;flex:1}
+.sheet-b{overflow:auto;padding:12px 16px;flex:1;-webkit-overflow-scrolling:touch}
+.sheet-f{display:flex;gap:10px;padding:10px 16px calc(12px + var(--safe-b));border-top:1px solid var(--line)}
+.sheet-f button{flex:1;height:44px;border-radius:11px;font-size:15px;font-weight:600}
+.btn-ghost{background:#f2f4f8;color:var(--ink-2)}
+.btn-main{background:var(--brand);color:#fff}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.field input[type=text],.field textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;
+  color:var(--ink);background:#fbfcfe;outline:none;font-family:inherit;line-height:1.7;
+}
+.field textarea{min-height:220px;resize:vertical}
+.field input[type=text]:focus,.field textarea:focus{border-color:var(--brand-2);background:#fff}
+.field select{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px;
+  color:var(--ink);background:#fbfcfe;outline:none;font-family:inherit;
+}
+.ed-imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ed-img{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.ed-img img{width:100%;display:block}
+.ed-img .del{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center}
+.add-img{height:70px;border:1px dashed #c7d2e5;border-radius:10px;color:var(--brand);font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;background:#f9fbff}
+
+/* ===== 大图查看 ===== */
+.viewer{position:fixed;inset:0;background:rgba(8,12,22,.95);z-index:120;display:none;flex-direction:column}
+.viewer.on{display:flex}
+.viewer .top{display:flex;justify-content:flex-end;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 6px}
+.viewer .top button{color:#fff;font-size:14px;background:rgba(255,255,255,.16);padding:6px 14px;border-radius:999px}
+.viewer .stage{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:8px}
+.viewer img{max-width:100%;max-height:100%;object-fit:contain}
+
+/* ===== 视频区 ===== */
+.vhead{display:flex;align-items:baseline;gap:8px;padding:14px 16px 8px}
+.vhead .vt{font-size:15px;font-weight:700}
+.vhead .vc{font-size:11.5px;color:var(--muted)}
+.vcard{background:#fff;border-radius:14px;border:1px solid var(--line);overflow:hidden;margin-bottom:12px;box-shadow:0 1px 2px rgba(16,30,70,.05)}
+.vwrap{position:relative;background:#0b1020;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.vwrap video{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.playmask{
+  position:absolute;width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.45);
+  border:1px solid rgba(255,255,255,.6);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:17px;padding-left:3px;backdrop-filter:blur(4px);
+}
+.vwrap .vbadge{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.55);color:#fff;font-size:10.5px;padding:2px 7px;border-radius:999px}
+.vinfo{padding:10px 12px 4px}
+.vinfo h3{margin:0;font-size:14.5px;font-weight:700;line-height:1.5}
+.vmeta{margin:2px 0 0;font-size:11.5px;color:var(--muted)}
+.vacts{display:flex;gap:8px;padding:8px 12px 12px;flex-wrap:wrap}
+.vbtn{height:32px;padding:0 13px;border-radius:9px;font-size:12.5px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink-2);display:flex;align-items:center;gap:4px}
+.vbtn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.vbtn.danger{color:#b42318;border-color:#fecdca;background:#fef3f2}
+.vempty{margin:18px 4px;padding:26px 18px;border-radius:16px;background:#fff;border:1px dashed #c7d2e5;text-align:center}
+.vempty .big{font-size:30px}
+.vempty h3{margin:8px 0 4px;font-size:15px}
+.vempty p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.8}
+.vhint{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.7}
+.vplayer{position:fixed;inset:0;background:#000;z-index:130;display:none;flex-direction:column}
+.vplayer.on{display:flex}
+.vplayer .top{display:flex;justify-content:flex-end;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 6px;background:#000}
+.vplayer .top button{color:#fff;font-size:14px;background:rgba(255,255,255,.16);padding:6px 14px;border-radius:999px}
+.vstage{flex:1;display:flex;align-items:center;justify-content:center;background:#000;min-height:0}
+.vstage video{width:100%;max-height:100%;background:#000}
+.vactions{display:flex;gap:10px;padding:10px 14px calc(14px + var(--safe-b));background:#000}
+.vactions button{flex:1;height:42px;border-radius:11px;font-size:14px;font-weight:600;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.22)}
+
+/* ===== 轻提示 ===== */
+.toast{
+  position:fixed;left:50%;bottom:calc(96px + var(--safe-b));transform:translate(-50%,12px);
+  background:rgba(22,32,58,.94);color:#fff;font-size:13px;padding:9px 16px;border-radius:999px;
+  z-index:200;opacity:0;transition:.22s;pointer-events:none;white-space:nowrap;max-width:88vw;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media print{
+  .header,.tabbar,.fab,.chips,.searchbar,.card-f,.h-btn,.toast,.viewer{display:none!important}
+  body{background:#fff;padding:0}
+  .card{box-shadow:none;border:1px solid #ddd;break-inside:avoid;page-break-inside:avoid}
+  .content{padding:0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <img class="h-logo" src="app-icon.png" alt="图标">
+    <div class="h-txt">
+      <span class="h-title">客服话术宝典</span>
+      <span class="h-sub" id="subLine">v4.0 · 点任意一段话术即可复制</span>
+    </div>
+    <button class="h-btn" id="editBtn">编辑</button>
+  </header>
+
+  <div id="viewLib">
+    <div class="searchbar">
+      <div class="box">
+        <span style="color:#a9b2c6;font-size:14px">🔍</span>
+        <input id="q1" type="text" placeholder="搜话术关键词，如 质保 / 顺丰 / 对码">
+        <button class="s-clear" id="clear1" style="display:none">清空</button>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="content" id="list"></div>
+  </div>
+
+  <div id="viewVideo" style="display:none">
+    <div class="vhead">
+      <span class="vt">产品视频库</span>
+      <span class="vc" id="vcount"></span>
+    </div>
+    <div class="chips" id="vchips"></div>
+    <div class="content" id="vlist" style="padding-top:0"></div>
+  </div>
+
+  <div id="viewSearch" style="display:none">
+    <div class="searchbar">
+      <div class="box">
+        <span style="color:#a9b2c6;font-size:14px">🔍</span>
+        <input id="q2" type="text" placeholder="输入关键词，全文搜索所有话术">
+        <button class="s-clear" id="clear2" style="display:none">清空</button>
+      </div>
+    </div>
+    <div class="content" id="sres"></div>
+  </div>
+
+  <div id="viewMe" style="display:none">
+    <div class="me">
+      <div class="me-card">
+        <h4>内容概况</h4>
+        <div class="stat" id="statBox"></div>
+      </div>
+
+      <div class="me-card">
+        <h4>数据与备份</h4>
+        <div class="rows">
+          <button class="row" id="btnExport"><span class="ico">⬇️</span><span class="txt">导出备份文件<small>存到手机/电脑，换设备也能恢复</small></span><span class="arr">›</span></button>
+          <button class="row" id="btnImport"><span class="ico">⬆️</span><span class="txt">导入备份文件<small>用之前导出的 JSON 覆盖当前内容</small></span><span class="arr">›</span></button>
+          <button class="row" id="btnWord"><span class="ico">📄</span><span class="txt">导出 Word 文档<small>可用于电脑打印、存档、发给同事</small></span><span class="arr">›</span></button>
+          <button class="row" id="btnPrint"><span class="ico">🖨️</span><span class="txt">打印 / 存为 PDF<small>手机上选“存储为 PDF”即可</small></span><span class="arr">›</span></button>
+          <button class="row danger" id="btnReset"><span class="ico">↩️</span><span class="txt">恢复原始文档内容<small>清除你的所有修改，回到 4.0 原版</small></span><span class="arr">›</span></button>
+        </div>
+      </div>
+
+      <div class="me-card">
+        <h4>装到手机桌面（像 APP 一样打开）</h4>
+        <div id="installBox"></div>
+      </div>
+
+      <div class="me-card">
+        <h4>说明</h4>
+        <div class="tips">
+          内容源自《客服话术宝典4.0》原始文档，文字与图片完整保留，仅按“板块 → 话术”重新排版便于手机上查找。<br>
+          话术每一段右侧「复制」只复制正文，灰底带「内部」字样的小标题不会发给买家；图片右下角「复制图片」点了直接去聊天框粘贴发送。<br>
+          视频在底部「视频」区：点封面播放，可保存到相册或分享到聊天；手机本地添加的视频只存在这台设备，不随备份文件导出。<br>
+          你的修改<b>自动保存在本机浏览器</b>，不联网也能看；换手机或清理浏览器前，请先「导出备份」。<br>
+          <span id="saveInfo" style="color:var(--muted)"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="tabbar">
+    <button class="tab active" data-view="lib">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a1.8 1.8 0 0 0-1.8-1.8H5.5A1.5 1.5 0 0 1 4 16.7V5.5Z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a1.8 1.8 0 0 1 1.8-1.8h4.7A1.5 1.5 0 0 0 20 16.7V5.5Z"/></svg>
+      <span>话术库</span>
+    </button>
+    <button class="tab" data-view="video">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.3v5.4l4.6-2.7-4.6-2.7Z" fill="currentColor" stroke="none"/></svg>
+      <span>视频</span>
+    </button>
+    <button class="tab" data-view="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <span>搜索</span>
+    </button>
+    <button class="tab" data-view="me">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.9-3.6 3.9-5.6 7.5-5.6s6.6 2 7.5 5.6"/></svg>
+      <span>我的</span>
+    </button>
+  </nav>
+
+  <button class="fab" id="fab" style="display:none">＋</button>
+
+  <div class="sheet-mask" id="mask"></div>
+  <div class="sheet" id="sheet">
+    <div class="sheet-h">
+      <b id="sheetTitle">编辑话术</b>
+      <button class="s-clear" id="sheetClose">关闭</button>
+    </div>
+    <div class="sheet-b">
+      <div class="field">
+        <label>标题 / 场景</label>
+        <input type="text" id="edTitle" placeholder="例如：关于质保">
+      </div>
+      <div class="field">
+        <label>话术内容（一行一句；行首加 ## 表示内部备注，不会复制给买家）</label>
+        <textarea id="edBody" placeholder="把话术写在这里，一行一段"></textarea>
+      </div>
+      <div class="field">
+        <label>图片</label>
+        <div class="ed-imgs" id="edImgs"></div>
+      </div>
+    </div>
+    <div class="sheet-f">
+      <button class="btn-ghost" id="sheetCancel">取消</button>
+      <button class="btn-main" id="sheetSave">保存</button>
+    </div>
+  </div>
+
+  <div class="viewer" id="viewer">
+    <div class="top"><button id="viewerCopy">复制图片</button><button id="viewerClose">关闭</button></div>
+    <div class="stage"><img id="viewerImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
+  </div>
+
+  <div class="vplayer" id="vplayer">
+    <div class="top"><button id="vplayerClose">关闭</button></div>
+    <div class="vstage"><video id="vplayerVideo" controls playsinline webkit-playsinline preload="metadata"></video></div>
+    <div class="vactions">
+      <button id="vSave">保存到相册</button>
+      <button id="vShare">分享到聊天</button>
+    </div>
+  </div>
+
+  <div class="sheet-mask" id="vmask"></div>
+  <div class="sheet" id="vsheet">
+    <div class="sheet-h">
+      <b>添加视频</b>
+      <button class="s-clear" id="vsheetClose">关闭</button>
+    </div>
+    <div class="sheet-b">
+      <div class="field">
+        <label>视频名称</label>
+        <input type="text" id="vTitle" placeholder="例如：L1狼途键盘对码演示">
+      </div>
+      <div class="field">
+        <label>所属店铺</label>
+        <select id="vShop"></select>
+      </div>
+      <div class="field">
+        <label>视频链接（http/https 的 mp4 直链）</label>
+        <input type="text" id="vUrl" placeholder="https://...mp4">
+      </div>
+      <div class="field">
+        <label>或者从手机里选一个视频文件（只存在这台设备上）</label>
+        <button class="add-img" id="vPickFile" style="width:100%">📁 选择本地视频</button>
+        <div class="vhint" id="vFileName"></div>
+      </div>
+    </div>
+    <div class="sheet-f">
+      <button class="btn-ghost" id="vsheetCancel">取消</button>
+      <button class="btn-main" id="vsheetSave">保存</button>
+    </div>
+  </div>
+
+  <div class="sheet-mask" id="pmask"></div>
+  <div class="sheet" id="psheet">
+    <div class="sheet-h">
+      <b id="psheetTitle">选择店铺</b>
+      <button class="s-clear" id="psheetClose">关闭</button>
+    </div>
+    <div class="sheet-b" id="psheetBody"></div>
+  </div>
+
+  <div class="sheet-mask" id="mmask"></div>
+  <div class="sheet" id="msheet">
+    <div class="sheet-h">
+      <b>管理店铺</b>
+      <button class="s-clear" id="msheetClose">关闭</button>
+    </div>
+    <div class="sheet-b">
+      <div class="rows" id="shopRows"></div>
+      <div class="field" style="margin-top:14px">
+        <label>新增店铺</label>
+        <input type="text" id="newShopName" placeholder="例如：旗舰店 / 二号店">
+      </div>
+    </div>
+    <div class="sheet-f">
+      <button class="btn-ghost" id="msheetCancel">关闭</button>
+      <button class="btn-main" id="msheetAdd">添加店铺</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+/* ======================================================================
+   数据：内容完全来自《客服话术宝典4.0》原始文档
+   ====================================================================== */
+const IMG = {
+  mouseCharge: 'img-01-charging.png',
+  acc1: 'img-02-accessory.png',
+  acc2: 'img-03-accessory.png',
+  acc3: 'img-04-accessory.png',
+  acc4: 'img-05-accessory.png',
+  acc5: 'img-06-accessory.jpeg',
+  acc6: 'img-07-accessory.png',
+  acc7: 'img-08-accessory.png',
+  reviewSteps: 'img-09-review.png'
+};
+
+const DEFAULT_DATA = {
+  title: '客服话术宝典',
+  version: '4.0',
+  intro: '进来的都是钱会来客服反应正常问题的买家都是有机会再次成交或者留下产品的，无非是价格贵或者是需要其他适合的产品！进来的都是钱!进来的都是钱!',
+  shops: [
+    { id: 'shWILLE', name: 'WILLE' },
+    { id: 'shKDA', name: 'KDA' },
+    { id: 'shACA', name: 'ACA' },
+    { id: 'shFNTE', name: 'FNTE' }
+  ],
+  videos: [
+    { id: 'vd1', shopId: 'shWILLE', title: '黄色键盘不平整教程', type: 'url', size: 2923180,
+      src: 'video-1.mp4',
+      poster: 'poster-v1.jpg' },
+    { id: 'vd2', shopId: 'shWILLE', title: '28新款键盘连接教程', type: 'url', size: 13960435,
+      src: 'video-2.mp4',
+      poster: 'poster-v2.jpg' },
+    { id: 'vd3', shopId: 'shWILLE', title: '黄色键盘对码教程', type: 'url', size: 7225059,
+      src: 'video-3.mp4',
+      poster: 'poster-v3.jpg' }
+  ],
+  sections: [
+    {
+      id: 's1', name: '通用话术宝典', short: '通用话术', note: '',
+      cards: [
+        { id:'s1c1', title:'无线键盘（通用）', body:[
+          '亲亲，是充电的，配充电线，插电脑上4-5个小时左右充满，键盘正常使用下续航10天左右 具体看个人使用频率而定哦'
+        ], imgs:[] },
+        { id:'s1c2', title:'无线鼠标（通用）', body:[
+          '鼠标的话，充电差不多三四个小时，续航在一个星期左右，具体看个人使用时长哦'
+        ], imgs:[] },
+        { id:'s1c3', title:'键盘防水（通用）', body:[
+          '键盘防水防生活撒水哦亲亲，水滴不小心洒到键盘上键盘依旧能正常使用',
+          '这款是非机械键盘，采用巧克力悬浮键帽设计，打字声音小不吵闹，适合办公和家用场景。即插即用'
+        ], imgs:[] },
+        { id:'s1c4', title:'碳纤维鼠标垫', body:[
+          '打游戏选黑武士款的比较好的哦亲亲，主图款更适合轻度游戏和日常使用'
+        ], imgs:[] },
+        { id:'s1c5', title:'剑圣鼠标版本区别', body:[
+          '基础版3键：单模:接收器',
+          '进阶版7键：单模:接收器+可以调灵敏度',
+          '旗舰款：可蓝牙连接，可插USB无线接收器'
+        ], imgs:[] },
+        { id:'s1c6', title:'充电说明（键盘鼠标）', body:[
+          '1_1键盘充电方法（通用）',
+          '直接用我们赠送的充电线连接键盘和电脑端口即可充电，一般需要充7-9个小时左右，充电状态下键盘第三个指示灯亮起，充满后熄灭（PS：无线款快没电时第三个灯会闪灯提示）',
+          '1_2注意事项（通用）',
+          '亲，键盘不可使用手机充电线或充电头，请使用电脑端口给设备充电',
+          '为保证键盘能正常使用，请按正确方法给设备充电',
+          '1_1鼠标充电方法（通用）',
+          '直接用我们赠送的充电线连接鼠标和电脑端口即可充电，一般需要充4-5个小时左右，充电时（鼠标滚轮处亮灯，充满自动熄灭)',
+          '1_2注意事项（通用）',
+          '亲，鼠标不可使用手机充电线或充电头，请使用电脑端口给设备充电',
+          '为保证鼠标能正常使用，请按正确方法给设备充电'
+        ], imgs:[] },
+        { id:'s1c7', title:'L1狼途键盘对码', body:[
+          '1.拔下键盘USB接收器。放一边备用，不要插电脑上！！！！！！！！！！！！',
+          '2.键盘开关，先关闭，然后重新打开一下',
+          '3.长按键盘(ECS键和=号键)5-8秒,键盘对码进入对码状态',
+          '4.接收器插上电脑(插接收器时键盘跟接收器距离保持30CM以內)',
+          '重置键盘再重新连接，您按FN加ESC键5秒左右 恢复出厂后'
+        ], imgs:[] },
+        { id:'s1c8', title:'通用鼠标对码', body:[
+          '1.拔下鼠标USB接收器。放一边备用，不要插电脑上！！！！！！！！！！！！',
+          '2.鼠标开关，先关闭，然后重新打开一下',
+          '3.插入接收器，即可使用'
+        ], imgs:[] },
+        { id:'s1c9', title:'蓝牙模式', body:[
+          '1.电脑蓝牙开关关闭下【先打开鼠标蓝牙开关】，再打开电脑蓝牙开关进行搜索即可【有些电脑需要点击添加设备才可以搜索哦】（蓝牙名称：BT5.1）点击配对既可'
+        ], imgs:[] },
+        { id:'s1c10', title:'德国生产（通用）', body:[
+          '国内生产的哦亲，采用德系工艺制作，品质和质量您都可以放心哈'
+        ], imgs:[] },
+        { id:'s1c11', title:'为什么两个包裹（通用）', body:[
+          '这个X的主仓库这边没有了，给您从另外一个仓库发出的',
+          '##为什么我没有收到另一个取件码',
+          '11_1亲，这个可能是派件员没有给您发送成功，或者是您这边手机有开拦截信息',
+          '11_2实在抱歉亲，可能是快递取走后，少上传了一个'
+        ], imgs:[] },
+        { id:'s1c12', title:'没取到商品（买家情绪激动）', body:[
+          '##没取到商品。买家情绪比较激动，可能会产生投诉或者差评',
+          '12_1抱歉亲亲，给您添麻烦了，您这边反馈的问题，我们会反馈上去',
+          '12_2您这边收到后，这单给您优惠个X亲',
+          '12_3您看可以吗亲'
+        ], imgs:[] },
+        { id:'s1c13', title:'发货时间（通用）', body:[
+          '亲亲，根据下单顺序，订单尽量安排当天发，当天发不出的话隔天也会陆续发出哦  48小时内发货的哈。'
+        ], imgs:[] },
+        { id:'s1c14', title:'发顺丰（运费与说明）', body:[
+          '##关于顺丰说明',
+          '1、若需发顺丰需补运费（25元，新疆西藏等偏远地区30-50元，具体运费以官方实际收取为准）',
+          '2、一但发出若需改地址，需要您支付另外改寄的运费（请务必确认好下单地址）',
+          '3、包裹发出后不支持无理由拒收，若拒收退回会产生二次运费，寄出及退回的运费都会在您的货款里扣除哦',
+          '4、由于电子产品只能陆运，不支持空运，我们无法给您保证具体时效，派送时间以实际为准哦',
+          '5、该运费仅作为发货运费，后续发生退货退款的话，无法给您进行退回哦'
+        ], imgs:[] },
+        { id:'s1c15', title:'关于质保', body:[
+          '产品为一年质保哦（因使用不当造成的损坏，包括但不限于跌落、掉落、进液、过压、短路等外力因素不在质保范围）'
+        ], imgs:[] },
+        { id:'s1c16', title:'关于质保来回运费问题', body:[
+          '1、签收后7天内出现质量问题包退换，运费由我们承担',
+          '2、签收后2个月内出现质量问题,运费由我们承担',
+          '3、签收后2个月以上，一年以内出现出现质量问题，（各自承担寄出运费）'
+        ], imgs:[] }
+      ]
+    },
+    {
+      id: 's2', name: '售后大宝典 3.0', short: '售后3.0',
+      note: '无线产品一直连不上。请使用最下面的 2.0 版本',
+      cards: [
+        { id:'s2c1', title:'东西太烂？（买家情绪判断与挽留）', body:[
+          '1_1了解买家需要什么样的产品',
+          '亲亲，实在抱歉，商品没能让您满意。想和您了解下具体的退款原因======分割线=====灵活变通，抛出问题，解决问题引导再次成交',
+          '1_2【产品不满意解释为新产品不习惯为由帮他申请优惠，尝试让他留下产品】',
+          '这款X很多用户反响还是不错的亲，您可以再试用几天看看，这边给您申请专属大额补偿红包，额外给您优惠N======分割线======要是后续使用还是不太喜欢的话，随时联系我，这边都会第一时间帮您处理到位，您看这样可以吗',
+          '1_3【了解买家使用场景环境，推荐店里其他产品，解决问题引导再次成交】',
+          '您这边平时是游戏居多，还是日常办公呢亲亲======分割线======您这边大概是需要什么样的键盘/鼠标，我帮您看一下是否有符合您需求的呢亲',
+          '1_4实在没办法要退货退款了',
+          '抱歉亲亲让您觉得不满意了，我们会反馈上去持续优化产品的======分割线======这边给您申请一下退货退款，您确认一下就可以了亲===这个仅限买家实在要退才能发'
+        ], imgs:[] },
+        { id:'s2c2', title:'要优惠（通用）', body:[
+          '亲亲 确认收货之后晒单3-5图15字好平，这单给您额外优惠N'
+        ], imgs:[] },
+        { id:'s2c3', title:'剑圣鼠标充电状态图', body:[], imgs:[
+          { src: IMG.mouseCharge, cap: '剑圣鼠标充电状态' }
+        ] },
+        { id:'s2c4', title:'L1狼途无线键盘配件放置位置', body:[], imgs:[
+          { src: IMG.acc1, cap: '图1' },
+          { src: IMG.acc2, cap: '图2' },
+          { src: IMG.acc3, cap: '图3' },
+          { src: IMG.acc4, cap: '图4' },
+          { src: IMG.acc5, cap: '图5' },
+          { src: IMG.acc6, cap: '图6' },
+          { src: IMG.acc7, cap: '图7' }
+        ] }
+      ]
+    },
+    {
+      id: 's3', name: '维修 / 换货与其他售后', short: '维修换货', note: '',
+      cards: [
+        { id:'s3c1', title:'维修/换货（产品问题解释）', body:[
+          '亲亲~因为线上我们也不好判断问题，您这边寄回来我们检测一下，如果核实是有问题的话会为您安排换货处理的'
+        ], imgs:[] },
+        { id:'s3c2', title:'维修/换货（两种方案）', body:[
+          '3_1【维修/换货（两种方案）】',
+          '实在抱歉亲亲，给您带来不好的购物体验 了~这边给您两个处理方案，您可以参考下：',
+          '1. 您这边补一下N差价，这边给您先发一个新的过去，收到新品确认无误后，这边给您预约快递上门取件，快递取走后给您操作退款亲，不耽误您正常使用~',
+          '2. 若选择换货，需要等仓库收到退回商品后才会补发，耗时会久一些。',
+          '您看哪种方式更方便呢？'
+        ], imgs:[] },
+        { id:'s3c3', title:'用了很久，一直吵着要退掉', body:[
+          '3_2如果是用了很久了，一直吵着要退掉',
+          '实在不好意思给您带来不好的使用体验！您这个订单已经超出正常退货退款时效，我们支持质保换货的',
+          '如果有问题是可以寄回换货的',
+          '运费由我们承担，拒收顺丰，所有的到付件，建议选择三通一达哦',
+          '您收到新的后联系客服退运费就行亲'
+        ], imgs:[] },
+        { id:'s3c4', title:'维修/换货（买家需要注意·质保说明）', body:[
+          '3_3【维修/换货（买家需要注意）】',
+          '质保说明：(为避免造成误会，请阅读后寄出) 1、商品请包装严实，避免物流途中造成暴力破损，影响处理进度；',
+          '2、寄出后务必当天提供《快递单号和收货信息》给我们登记，否则仓库收到会报废处理，请自行承担后果！！！！',
+          '3、寄出前请保持商品原样，若私自拆卸或使用非原装配件，无法提供售后服务；（PS无线产品：商品本体+无线接收器+充电线一起寄回）',
+          '4、务必寄回购买的商品本体和配件等；如未寄回配件商品，会从货款中扣除对应价格15-25元不等；仓库拆包全程监控录像，如商品脏污、退回货品不符、人为进水及人为损坏等，会第一时间拒收（损失需您自行承担）。',
+          '5、建议选择三通一达，拒收顺丰，邮政，以及所有到付件。'
+        ], imgs:[] },
+        { id:'s3c5', title:'维修/换货（要真实电话）', body:[
+          '3_4【维修/换货（要真实电话）】',
+          '您之前订单的地址信息被安全隐藏了，我们无法查看 。您发一下【 地址 +姓名 +电话 】 这边好给您登记的哈，麻烦您啦'
+        ], imgs:[] },
+        { id:'s3c6', title:'没有订单', body:[
+          '亲亲，这边看到您未下单哦，为了更快帮您解决您遇到的问题，麻烦提供一下订单号哦，这边给您查询一下，或者是用下单淘宝号咨询售后问题哦'
+        ], imgs:[] },
+        { id:'s3c7', title:'中评差评', body:[
+          '亲亲，咱们这边使用不满意的话，可以先跟客服沟通处理哦，您看这单帮您优惠15元，或者帮您退货退款，运费我们承担，您能把评3掉吗!'
+        ], imgs:[
+          { src: IMG.reviewSteps, cap: '处理评价操作步骤图' }
+        ] },
+        { id:'s3c8', title:'退货退款', body:[
+          '申请退货退款，原因选“七天无理由退货”“多拍/错拍/不想要”或是“其他”“卖家协商一致”都行，系统会自动通过的'
+        ], imgs:[] },
+        { id:'s3c9', title:'找到上家', body:[
+          '亲亲，咋们是跟这家品牌有合作关系噢，我们有用这边工厂代工',
+          '材料方面咱家是用料更好的，不同生产线生产的'
+        ], imgs:[] },
+        { id:'s3c10', title:'其他零散常用回复', body:[
+          '##临时存放',
+          '亲亲，这边看到您还有包裹未取件，还请尽快取件哦，以免代收点超时退回',
+          '换根线插在电脑上充电试看看亲',
+          '无线双模：鼠标拨到蓝牙模式，电脑上直接搜索鼠标蓝牙，带BT字样的就是哦，点击配对连接就可以使用了',
+          '您拿其他一样接口的线，一头USB一头TypeC的线，插电脑上充电就可以',
+          '还请咱们文明沟通，我这边才好更好帮您处理问题哈',
+          '亲，非常理解您现在心情不好，遇到商品不能用确实很闹心',
+          '亲，我很想帮您处理问题，不过如果语言比较激动，我没办法准确梳理您的情况，反而耽误处理进度'
+        ], imgs:[] }
+      ]
+    },
+    {
+      id: 's4', name: '无线键鼠售后大宝典 2.0', short: '售后2.0', note: '',
+      cards: [
+        { id:'s4c1', title:'无线产品无法使用 / 键盘灯光不亮', body:[
+          '1_1买家是否有正确充电，是否充进去电了（鼠标）',
+          '是插什么上面充电的亲',
+          '鼠标充电状态下，拍下滚轮位置给我下哈',
+          '2_1买家是否有正确充电，是否充进去电了（键盘）',
+          '是插什么上面充电的亲',
+          '键盘充电状态下，拍个照给我下哈'
+        ], imgs:[] },
+        { id:'s4c2', title:'没充电，键盘灯光不亮', body:[
+          '2_2没充电键盘灯光不亮',
+          '键盘电量低也是不会亮的哦',
+          '亲亲，您这边按照方法充满后再试试看'
+        ], imgs:[] },
+        { id:'s4c3', title:'引导正确充电（键盘）', body:[
+          '2_1键盘',
+          '直接用我们赠送的充电线连接键盘和电脑端口即可充电',
+          '亲亲，您这边按照方法充满后再试试看',
+          '然后把键盘开关重新打开一下，无线接收器重新插拔一下哦亲亲'
+        ], imgs:[] },
+        { id:'s4c4', title:'引导正确充电（鼠标）', body:[
+          '2_2鼠标',
+          '直接用我们赠送的充电线连接鼠标和电脑端口即可充电',
+          '亲亲，您这边按照方法充满后再试试看',
+          '然后把鼠标开关重新打开一下，无线接收器重新插拔一下哦亲亲'
+        ], imgs:[] },
+        { id:'s4c5', title:'有线键盘，游戏导致键盘不能用', body:[
+          '1.键盘USB线拔掉',
+          '2.电脑关机重启一下',
+          '3.电脑重启后，把键盘线换一个插口重新插上',
+          '4.亲亲，这样的情况也可能是电脑系统问题，您把产品换一台电脑上测试一下'
+        ], imgs:[] },
+        { id:'s4c6', title:'有线鼠标，游戏导致鼠标不能用', body:[
+          '1.鼠标USB线拔掉',
+          '2.电脑关机重启一下',
+          '3.电脑重启后，把鼠标线换一个插口重新插上',
+          '4.亲亲，这样的情况也可能是电脑系统问题，您把产品换一台电脑上测试一下'
+        ], imgs:[] }
+      ]
+    }
+  ]
+};
+
+/* ======================================================================
+   状态与存储
+   ====================================================================== */
+const KEY = 'kf_scripts_v4';
+const clone = o => JSON.parse(JSON.stringify(o));
+
+let state = loadState();
+let view = 'lib';
+let activeSec = 'all';
+let editMode = false;
+let listQ = '';
+let searchQ = '';
+let openCard = null;   // {sid, cid} 或 {sid, cid:null} 新增
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return clone(DEFAULT_DATA);
+    const d = JSON.parse(raw);
+    if(!d || !Array.isArray(d.sections)) return clone(DEFAULT_DATA);
+    if(!Array.isArray(d.videos)) d.videos = [];
+    if(!Array.isArray(d.removedVideos)) d.removedVideos = [];
+    if(!Array.isArray(d.shops)) d.shops = [];
+    if(!Array.isArray(d.removedShops)) d.removedShops = [];
+    // 视频所属店铺字段补齐
+    d.videos.forEach(v => { if(typeof v.shopId !== 'string') v.shopId = ''; });
+    // 旧版临时店铺「通用教程」并入公共通用（所有店铺可见）
+    d.shops = d.shops.filter(s => {
+      if(s.name === '通用教程'){
+        d.videos.forEach(v => { if(v.shopId === s.id) v.shopId = ''; });
+        if(d.removedShops.indexOf(s.id) === -1) d.removedShops.push(s.id);
+        return false;
+      }
+      return true;
+    });
+    // 旧版把这 3 个键盘教程放在「通用」，按用户要求一次性归到 WILLE
+    if(!d.videosToWille){
+      ['vd1','vd2','vd3'].forEach(id => {
+        const v = d.videos.find(x => x.id === id);
+        if(v && !v.shopId) v.shopId = 'shWILLE';
+      });
+      d.videosToWille = true;
+    }
+    // 新版加入的官方店铺：自动补进老数据（用户删掉的、改过名的不再补回）
+    (DEFAULT_DATA.shops || []).forEach(s => {
+      if(d.removedShops.indexOf(s.id) !== -1) return;
+      if(!d.shops.some(x => x.id === s.id || x.name === s.name)) d.shops.push(clone(s));
+    });
+    // 新版加入的官方视频：自动补进老数据里（用户自己删掉的不再补回）
+    (DEFAULT_DATA.videos || []).forEach(v => {
+      if(!d.videos.some(x => x.id === v.id) && d.removedVideos.indexOf(v.id) === -1) d.videos.push(clone(v));
+      else {
+        const cur = d.videos.find(x => x.id === v.id);
+        if(cur && !cur.poster && v.poster) cur.poster = v.poster;
+      }
+    });
+    return d;
+  }catch(e){ return clone(DEFAULT_DATA); }
+}
+function saveState(){
+  try{
+    localStorage.setItem(KEY, JSON.stringify(state));
+    state.savedAt = Date.now();
+    localStorage.setItem(KEY, JSON.stringify(state));
+    paintSaveInfo();
+  }catch(e){
+    toast('保存失败：本机存储空间已满，建议先导出备份并清理图片');
+  }
+}
+function paintSaveInfo(){
+  const el = document.getElementById('saveInfo');
+  if(!el) return;
+  const t = state.savedAt ? new Date(state.savedAt) : null;
+  el.textContent = '本地保存时间：' + (t ? fmt(t) : '尚未修改（当前为原始内容）');
+}
+function fmt(d){
+  const p = n => String(n).padStart(2,'0');
+  return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+
+/* ======================================================================
+   工具
+   ====================================================================== */
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function hl(t, q){
+  const s = esc(t);
+  if(!q) return s;
+  const qq = esc(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  try{ return s.replace(new RegExp(qq, 'gi'), m => '<mark>' + m + '</mark>'); }catch(e){ return s; }
+}
+function isSub(t){
+  const x = String(t).trim();
+  if(/^##/.test(x)) return true;
+  if(/^【[^】]*】$/.test(x)) return true;
+  const m = x.match(/^\d+_\d+\s*/);
+  if(!m) return false;
+  const rest = x.slice(m[0].length);
+  // 以“亲/您/抱歉”等开头的是一整句真实话术，不是小标题
+  if(/^(亲|您|抱歉|实在抱歉)/.test(rest)) return false;
+  if(/^【/.test(rest)) return true;
+  return rest.length <= 16 || /[）)】]$/.test(rest);
+}
+function labelText(t){ return String(t).replace(/^##\s*/, '').trim(); }
+let toastTimer = null;
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), 1600);
+}
+function copyText(text, tip){
+  const done = () => toast(tip || '已复制，去粘贴给买家吧');
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ toast('复制失败，请长按文字选择复制'); }
+    document.body.removeChild(ta);
+  };
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(done).catch(fallback);
+  }else{ fallback(); }
+}
+// 复制时自动去掉「======分割线」后面的内部提示
+function cleanSeg(t){
+  let s = String(t).split('======分割线').shift().replace(/={3,}.*$/, '').trim();
+  // 去掉行首的内部编号（11_1、12_1 之类），买家看到的是干净话术
+  s = s.replace(/^\d+_\d+\s*/, '');
+  return s;
+}
+
+/* ======================================================================
+   渲染：话术库
+   ====================================================================== */
+function secCards(sec){ return sec.cards; }
+function matchCard(c, q){
+  if(!q) return true;
+  const k = q.toLowerCase();
+  if((c.title || '').toLowerCase().indexOf(k) > -1) return true;
+  return (c.body || []).some(l => String(l).toLowerCase().indexOf(k) > -1);
+}
+
+/* 把正文拆成「小段落」：小标题（内部备注）连同它下面的正文算一段 */
+function groupBlocks(lines){
+  const blocks = [];
+  let cur = null;
+  (lines || []).forEach(line => {
+    if(isSub(line)){ cur = { label: line, items: [] }; blocks.push(cur); }
+    else{
+      if(!cur){ cur = { label: null, items: [] }; blocks.push(cur); }
+      cur.items.push(line);
+    }
+  });
+  return blocks;
+}
+function blockCopyText(b){ return b.items.map(cleanSeg).filter(Boolean).join('\n'); }
+
+function cardHTML(sec, card, q){
+  const body = groupBlocks(card.body).map(b => {
+    const copyText = blockCopyText(b);
+    const btn = copyText
+      ? '<button class="pcopy" data-copy="' + esc(copyText) + '">复制</button>'
+      : '';
+    let inner = '';
+    if(b.label) inner += '<p class="sub"><span class="tg">内部</span>' + hl(labelText(b.label), q) + '</p>';
+    if(b.items.length){
+      inner += b.items.map((l, i) =>
+        '<p>' + hl(l, q) + (i === b.items.length - 1 ? btn : '') + '</p>'
+      ).join('');
+    }
+    return '<div class="blk">' + inner + '</div>';
+  }).join('');
+
+  const imgs = (card.imgs || []).length
+    ? '<div class="figs' + ((card.imgs || []).length === 1 ? ' one' : '') + '">' +
+        card.imgs.map(im => '<figure><div class="fig-wrap"><img loading="lazy" src="' + esc(im.src) + '" alt="' + esc(im.cap || '') + '" data-full="' + esc(im.src) + '">' +
+        '<button class="icopy" data-isrc="' + esc(im.src) + '">复制图片</button></div>' +
+        (im.cap ? '<figcaption>' + esc(im.cap) + '</figcaption>' : '') + '</figure>').join('') +
+      '</div>'
+    : '';
+
+  const foot = editMode
+    ? '<div class="card-f">' +
+        '<button class="f-btn pri" data-act="edit">✏️ 编辑</button>' +
+        '<button class="f-btn" data-act="up">↑ 上移</button>' +
+        '<button class="f-btn" data-act="down">↓ 下移</button>' +
+        '<span class="f-spacer"></span>' +
+        '<button class="f-btn danger" data-act="del">删除</button>' +
+      '</div>'
+    : '<div class="card-f">' +
+        '<button class="f-btn pri" data-act="copyall">复制全部</button>' +
+        '<span class="f-spacer"></span>' +
+        '<span style="font-size:11px;color:#9aa4b8">每段右上角可单独复制</span>' +
+      '</div>';
+
+  return '<article class="card" data-sid="' + sec.id + '" data-cid="' + card.id + '">' +
+    '<div class="card-h"><span class="dot"></span><h3>' + hl(card.title, q) + '</h3></div>' +
+    (body ? '<div class="body">' + body + '</div>' : '') +
+    imgs + foot + '</article>';
+}
+
+function renderLib(){
+  const chips = document.getElementById('chips');
+  const total = state.sections.reduce((n, s) => n + s.cards.length, 0);
+  let ch = '<button class="chip' + (activeSec === 'all' ? ' on' : '') + '" data-sec="all"><b>全部</b><span class="n">' + total + '</span></button>';
+  ch += state.sections.map(s =>
+    '<button class="chip' + (activeSec === s.id ? ' on' : '') + '" data-sec="' + s.id + '"><b>' + esc(s.short || s.name) + '</b><span class="n">' + s.cards.length + '</span></button>'
+  ).join('');
+  chips.innerHTML = ch;
+
+  const list = document.getElementById('list');
+  let html = '';
+  if(!listQ && activeSec === 'all'){
+    html += '<div class="intro"><div class="t"><span>🔥</span><span>开篇 · 记住这句话</span></div><p>' + esc(state.intro) + '</p></div>';
+  }
+
+  const secs = state.sections.filter(s => activeSec === 'all' || s.id === activeSec);
+  let hits = 0;
+  secs.forEach(sec => {
+    const cards = sec.cards.filter(c => matchCard(c, listQ));
+    if(!cards.length) return;
+    hits += cards.length;
+    if(!listQ){
+      html += '<div class="sec-head"><h2>' + esc(sec.name) + '</h2><span class="cnt">' + sec.cards.length + ' 条</span></div>';
+    }
+    if(sec.note) html += '<div class="sec-note">⚠️ ' + esc(sec.note) + '</div>';
+    html += cards.map(c => cardHTML(sec, c, listQ)).join('');
+  });
+
+  if(!hits) html += '<div class="empty">没有找到包含「' + esc(listQ) + '」的话术</div>';
+  list.innerHTML = html;
+
+  document.getElementById('fab').style.display = editMode ? 'flex' : 'none';
+  document.body.classList.toggle('editing', editMode);
+  document.getElementById('editBtn').textContent = editMode ? '完成' : '编辑';
+  document.getElementById('editBtn').classList.toggle('on', editMode);
+  document.getElementById('subLine').textContent = editMode
+    ? '编辑中：可改文字、增删条目、加图片'
+    : 'v' + (state.version || '4.0') + ' · 点任意一段话术即可复制';
+}
+
+/* ======================================================================
+   渲染：搜索
+   ====================================================================== */
+function renderSearch(){
+  const box = document.getElementById('sres');
+  if(!searchQ){
+    box.innerHTML = '<div class="empty">输入关键词搜索全部 ' + state.sections.reduce((n,s)=>n+s.cards.length,0) + ' 条话术<br><span style="font-size:12px">试试：质保、顺丰、对码、充电、差评</span></div>';
+    return;
+  }
+  let out = '', n = 0;
+  state.sections.forEach(sec => {
+    const cards = sec.cards.filter(c => matchCard(c, searchQ));
+    if(!cards.length) return;
+    n += cards.length;
+    out += '<div class="sec-head"><h2>' + esc(sec.name) + '</h2><span class="cnt">' + cards.length + ' 条</span></div>';
+    out += cards.map(c => cardHTML(sec, c, searchQ)).join('');
+  });
+  box.innerHTML = out || '<div class="empty">没有找到包含「' + esc(searchQ) + '」的话术</div>';
+}
+
+/* ======================================================================
+   渲染：我的
+   ====================================================================== */
+function renderMe(){
+  const cards = state.sections.reduce((n, s) => n + s.cards.length, 0);
+  const imgs = state.sections.reduce((n, s) => n + s.cards.reduce((m, c) => m + (c.imgs || []).length, 0), 0);
+  document.getElementById('statBox').innerHTML =
+    '<div class="it"><b>' + state.sections.length + '</b><span>个板块</span></div>' +
+    '<div class="it"><b>' + cards + '</b><span>条话术</span></div>' +
+    '<div class="it"><b>' + imgs + '</b><span>张图片</span></div>' +
+    '<div class="it"><b>' + (state.videos || []).length + '</b><span>个视频</span></div>';
+  paintSaveInfo();
+  renderInstall();
+}
+
+function renderInstall(){
+  const ua = navigator.userAgent || '';
+  const inApp = /Doubao|doubao|aweme|BytedanceWebview|MicroMessenger|QQ\/|Weibo|AlipayClient|;\s*wv\)/i.test(ua);
+  const isIOS = /iPhone|iPad|iPod/i.test(ua);
+  const sysName = isIOS ? 'Safari' : 'Chrome / 手机自带浏览器';
+  const box = document.getElementById('installBox');
+  const copyBtn = '<button class="f-btn pri" id="copyLinkBtn" style="margin-top:10px">复制链接</button>';
+
+  if(inApp){
+    box.innerHTML =
+      '<div class="tips" style="color:#9a3412;background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:8px 10px">' +
+        '⚠️ 你现在是在豆包内置浏览器里打开的，这里没有「分享 / 添加到主屏幕」按钮，所以加不了桌面。</div>' +
+      '<div class="tips" style="margin-top:9px"><b>按这个顺序做就行：</b>' +
+        '<ol><li>点下面「复制链接」</li>' +
+        '<li>打开手机的 ' + sysName + '，把链接粘到地址栏打开</li>' +
+        '<li>在 ' + sysName + ' 里再按下面的步骤添加</li></ol></div>' +
+      copyBtn +
+      '<div class="tips" style="margin-top:10px;color:var(--muted)">' +
+        (isIOS ? 'Safari 里：底部「分享」按钮 → 向下滑动 →「添加到主屏幕」→ 添加。'
+               : 'Chrome 里：右上角「⋮」→「添加到主屏幕 / 安装应用」→ 添加。') +
+      '</div>';
+  }else{
+    box.innerHTML =
+      '<div class="tips">' +
+        (isIOS
+          ? '<b>iPhone：</b>底部中间「分享」按钮（方框带向上箭头）→ 向下滑找「添加到主屏幕」→ 右上角「添加」。'
+          : '<b>安卓：</b>右上角「⋮」→「添加到主屏幕 / 安装应用」→ 确认添加。') +
+      '</div>' +
+      copyBtn +
+      '<div class="tips" style="margin-top:10px;color:var(--muted)">加到桌面后图标独立、全屏打开，不用每次找链接。</div>';
+  }
+
+  const b = document.getElementById('copyLinkBtn');
+  if(b) b.addEventListener('click', () => copyText(location.href, '链接已复制，去 Safari / Chrome 粘贴打开'));
+}
+
+/* ======================================================================
+   视频区
+   ====================================================================== */
+let videoEdit = false;
+let activeShop = 'all';       // all | none | 店铺id
+const vurls = {};      // 本地视频 id -> ObjectURL
+
+function shopName(id){
+  if(!id) return '通用（所有店铺可见）';
+  const s = (state.shops || []).find(x => x.id === id);
+  return s ? s.name : '通用（所有店铺可见）';
+}
+function shopVideoCount(id){
+  return (state.videos || []).filter(v => (v.shopId || '') === id).length;
+}
+// 某个店铺看到的视频 = 本店铺专属 + 通用
+function videosOfShop(id){
+  return (state.videos || []).filter(v => !v.shopId || v.shopId === id);
+}
+
+function fmtSize(n){
+  if(!n) return '';
+  if(n > 1048576) return (n / 1048576).toFixed(1) + 'MB';
+  return Math.max(1, Math.round(n / 1024)) + 'KB';
+}
+
+function renderVideo(){
+  const box = document.getElementById('vlist');
+  const shops = state.shops || [];
+  const all = state.videos || [];
+  const list = activeShop === 'all' ? all
+    : (activeShop === 'gen' ? all.filter(v => !v.shopId) : videosOfShop(activeShop));
+
+  // 店铺标签
+  const chips = document.getElementById('vchips');
+  let ch = '<button class="chip' + (activeShop === 'all' ? ' on' : '') + '" data-shop="all"><b>全部</b><span class="n">' + all.length + '</span></button>';
+  ch += shops.map(s =>
+    '<button class="chip' + (activeShop === s.id ? ' on' : '') + '" data-shop="' + s.id + '"><b>' + esc(s.name) + '</b><span class="n">' + videosOfShop(s.id).length + '</span></button>'
+  ).join('');
+  const genN = shopVideoCount('');
+  if(genN || activeShop === 'gen'){
+    ch += '<button class="chip' + (activeShop === 'gen' ? ' on' : '') + '" data-shop="gen"><b>通用</b><span class="n">' + genN + '</span></button>';
+  }
+  if(videoEdit) ch += '<button class="chip" data-shop="__manage" style="border-style:dashed;color:var(--brand)"><b>⚙ 管理店铺</b></button>';
+  chips.innerHTML = ch;
+
+  document.getElementById('vcount').textContent = list.length ? list.length + ' 个' : '';
+  document.getElementById('editBtn').textContent = videoEdit ? '完成' : '编辑';
+  document.getElementById('editBtn').classList.toggle('on', videoEdit);
+  document.getElementById('subLine').textContent = videoEdit
+    ? '视频编辑中：可改名、换店铺、删除'
+    : '按店铺分开看 · 点封面播放';
+
+  if(!list.length){
+    box.innerHTML = '<div class="vempty"><div class="big">🎬</div><h3>这里还没有视频</h3>' +
+      '<p>' + (activeShop !== 'all' ? '这个店铺还没有视频，<br>点「编辑」→ 右下角 ＋ 号添加，<br>会自动归到当前店铺。' : '点右上角「编辑」→ 右下角 ＋ 号，<br>可以用视频链接或手机本地文件添加。<br>也可以直接把视频发给我，我帮你放进来。') + '</p></div>';
+    document.getElementById('fab').style.display = videoEdit ? 'flex' : 'none';
+    return;
+  }
+
+  box.innerHTML = list.map(v => {
+    const src = v.type === 'local' ? (vurls[v.id] || '') : v.src;
+    return '<article class="vcard" data-vid="' + v.id + '">' +
+      '<div class="vwrap" data-act="play">' +
+        (src ? '<video preload="metadata" playsinline webkit-playsinline muted data-vid="' + v.id + '" src="' + esc(cardSrc(v)) + '"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : '') + '></video>' : '') +
+        '<div class="playmask">▶</div>' +
+        (v.type === 'local' ? '<span class="vbadge">本机</span>' : '') +
+      '</div>' +
+      '<div class="vinfo"><h3>' + esc(v.title || '未命名视频') + '</h3>' +
+        '<p class="vmeta">' + esc(v.shopId ? shopName(v.shopId) : '通用 · 所有店铺可见') + (v.size ? ' · ' + fmtSize(v.size) : '') + (v.type === 'local' ? ' · 仅本机' : '') + '</p>' +
+      '</div>' +
+      '<div class="vacts">' +
+        '<button class="vbtn pri" data-act="play">▶ 播放</button>' +
+        '<button class="vbtn" data-act="save">⬇ 保存</button>' +
+        '<button class="vbtn" data-act="share">↗ 分享</button>' +
+        (videoEdit ? '<button class="vbtn" data-act="rename">改名</button><button class="vbtn" data-act="shop">换店铺</button><button class="vbtn danger" data-act="del">删除</button>' : '') +
+      '</div></article>';
+  }).join('');
+
+  document.getElementById('fab').style.display = videoEdit ? 'flex' : 'none';
+  // 本地视频从 IndexedDB 取出并生成可播放地址
+  list.filter(v => v.type === 'local' && !vurls[v.id]).forEach(v => {
+    idbGet(v.id).then(blob => {
+      if(!blob) return;
+      vurls[v.id] = URL.createObjectURL(blob);
+      const card = box.querySelector('.vcard[data-vid="' + v.id + '"] .vwrap');
+      if(card && !card.querySelector('video')){
+        const el = document.createElement('video');
+        el.preload = 'metadata';
+        el.playsInline = true;
+        el.muted = true;
+        el.dataset.vid = v.id;
+        el.src = cardSrc(v);
+        card.insertBefore(el, card.firstChild);
+      }
+      genPosters([v]);
+    }).catch(() => {});
+  });
+
+  // 没有封面的视频：抓首帧当封面（iOS 必需）
+  genPosters(list.filter(v => !v.poster));
+}
+
+/* 抓视频画面生成封面，存进本地数据，只做一次 */
+const posterBusy = {};
+function genPosters(list){
+  list.forEach(v => {
+    if(v.poster || posterBusy[v.id]) return;
+    const src = videoSrc(v);
+    if(!src) return;
+    posterBusy[v.id] = true;
+    const el = document.createElement('video');
+    el.crossOrigin = 'anonymous';
+    el.muted = true;
+    el.playsInline = true;
+    el.preload = 'auto';
+    let done = false;
+    const fail = () => { if(done) return; done = true; posterBusy[v.id] = false; };
+    const timer = setTimeout(fail, 12000);
+    el.onerror = fail;
+    el.onloadedmetadata = () => {
+      const t = Math.min(1, Math.max(0.1, (el.duration || 2) / 3));
+      try{ el.currentTime = t; }catch(e){ fail(); }
+    };
+    el.onseeked = () => {
+      if(done) return;
+      clearTimeout(timer);
+      try{
+        const vw = el.videoWidth, vh = el.videoHeight;
+        if(!vw || !vh) return fail();
+        const w = 480, h = Math.round(w * vh / vw);
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        c.getContext('2d').drawImage(el, 0, 0, w, h);
+        const url = c.toDataURL('image/jpeg', 0.6);
+        done = true;
+        posterBusy[v.id] = false;
+        if(url.length > 100000) return;      // 太大不入库，避免撑爆本地存储
+        v.poster = url;
+        saveState();
+        const t2 = document.querySelector('.vwrap video[data-vid="' + v.id + '"]');
+        if(t2) t2.poster = url;
+      }catch(e){ fail(); }
+    };
+    el.src = src;
+  });
+}
+
+/* IndexedDB：本地视频文件存储 */
+function idbOpen(){
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open('kf_video_db', 1);
+    req.onupgradeneeded = () => { if(!req.result.objectStoreNames.contains('videos')) req.result.createObjectStore('videos'); };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function idbPut(key, blob){
+  const db = await idbOpen();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('videos', 'readwrite');
+    tx.objectStore('videos').put(blob, key);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+async function idbGet(key){
+  const db = await idbOpen();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('videos', 'readonly');
+    const rq = tx.objectStore('videos').get(key);
+    rq.onsuccess = () => resolve(rq.result);
+    rq.onerror = () => reject(rq.error);
+  });
+}
+async function idbDel(key){
+  const db = await idbOpen();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('videos', 'readwrite');
+    tx.objectStore('videos').delete(key);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+/* 播放 / 保存 / 分享 */
+let playingVideo = null;
+function videoSrc(v){
+  return v.type === 'local' ? (vurls[v.id] || '') : v.src;
+}
+/* iOS Safari 不会给 <video> 渲染首帧，必须有 poster。
+   没有 poster 时给地址加 #t=1 让它先定位到第 1 秒，再由 genPosters() 抓帧生成封面 */
+function cardSrc(v){
+  const s = videoSrc(v);
+  if(!s) return '';
+  if(v.poster) return s;
+  return s.indexOf('#') === -1 ? s + '#t=1' : s;
+}
+function playVideo(v){
+  const src = videoSrc(v);
+  if(!src){ toast('这个视频还在读取中，稍等一下再点'); return; }
+  playingVideo = v;
+  const pv = document.getElementById('vplayerVideo');
+  pv.src = src;
+  document.getElementById('vplayer').classList.add('on');
+  pv.play().catch(() => {});
+}
+function closePlayer(){
+  const pv = document.getElementById('vplayerVideo');
+  pv.pause();
+  pv.removeAttribute('src');
+  pv.load();
+  document.getElementById('vplayer').classList.remove('on');
+}
+async function saveVideo(v){
+  const src = videoSrc(v);
+  if(!src){ toast('视频还没准备好'); return; }
+  const name = (v.title || '视频').replace(/[\\/:*?"<>|]/g, '_') + '.mp4';
+  if(v.type === 'local'){
+    const a = document.createElement('a');
+    a.href = src; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    toast('已开始保存 / 下载');
+    return;
+  }
+  toast('正在准备保存…');
+  try{
+    const resp = await fetch(src, { mode: 'cors' });
+    const blob = await resp.blob();
+    const u = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = u; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 8000);
+    toast('已保存，请到相册或下载里查看');
+  }catch(e){
+    window.open(src, '_blank');
+    toast('已打开视频，长按可保存');
+  }
+}
+async function shareVideo(v){
+  const src = videoSrc(v);
+  if(!src){ toast('视频还没准备好'); return; }
+  try{
+    const resp = await fetch(src, { mode: 'cors' });
+    const blob = await resp.blob();
+    const file = new File([blob], (v.title || '视频') + '.mp4', { type: blob.type || 'video/mp4' });
+    if(navigator.canShare && navigator.canShare({ files: [file] })){
+      await navigator.share({ files: [file], title: v.title || '视频' });
+      return;
+    }
+    if(navigator.share){
+      await navigator.share({ title: v.title || '视频', url: src });
+      return;
+    }
+    throw new Error('no share');
+  }catch(e){
+    if(e && e.name === 'AbortError') return;
+    copyText(src, '已复制视频链接，去聊天框粘贴即可发给买家');
+  }
+}
+
+document.getElementById('vlist').addEventListener('click', e => {
+  const card = e.target.closest('.vcard');
+  if(!card) return;
+  const v = (state.videos || []).find(x => x.id === card.dataset.vid);
+  if(!v) return;
+  const act = e.target.closest('[data-act]');
+  const a = act ? act.dataset.act : null;
+  if(a === 'play'){ playVideo(v); return; }
+  if(a === 'save'){ saveVideo(v); return; }
+  if(a === 'share'){ shareVideo(v); return; }
+  if(a === 'rename'){
+    const t = prompt('修改视频名称', v.title || '');
+    if(t !== null && t.trim()){ v.title = t.trim(); saveState(); renderVideo(); }
+    return;
+  }
+  if(a === 'shop'){ pickShopFor(v); return; }
+  if(a === 'del'){
+    if(confirm('删除这个视频？\n\n' + (v.title || '未命名视频'))){
+      if(v.type === 'local'){ idbDel(v.id).catch(() => {}); }
+      state.removedVideos = state.removedVideos || [];
+      if(state.removedVideos.indexOf(v.id) === -1) state.removedVideos.push(v.id);
+      state.videos = state.videos.filter(x => x.id !== v.id);
+      saveState(); renderVideo(); toast('已删除');
+    }
+  }
+});
+document.getElementById('vplayerClose').addEventListener('click', closePlayer);
+document.getElementById('vSave').addEventListener('click', () => { if(playingVideo) saveVideo(playingVideo); });
+document.getElementById('vShare').addEventListener('click', () => { if(playingVideo) shareVideo(playingVideo); });
+
+/* ======================================================================
+   店铺：切换 / 归属 / 管理
+   ====================================================================== */
+document.getElementById('vchips').addEventListener('click', e => {
+  const b = e.target.closest('.chip');
+  if(!b) return;
+  const s = b.dataset.shop;
+  if(s === '__manage'){ openShopManage(); return; }
+  activeShop = s;
+  renderVideo();
+  window.scrollTo({top: 0, behavior: 'auto'});
+});
+
+function pickShopFor(v){
+  const body = document.getElementById('psheetBody');
+  document.getElementById('psheetTitle').textContent = '把视频放到哪个店铺';
+  const shops = state.shops || [];
+  let h = shops.map(s =>
+    '<button class="pickrow' + (v.shopId === s.id ? ' on' : '') + '" data-pick="' + s.id + '">' + esc(s.name) + '<span>' + shopVideoCount(s.id) + ' 个</span></button>'
+  ).join('');
+  h += '<button class="pickrow' + (!v.shopId ? ' on' : '') + '" data-pick="__none">通用<span>所有店铺都看得到</span></button>';
+  if(!shops.length) h = '<p class="picktip">还没有店铺。切到编辑模式，点「⚙ 管理店铺」先新增一个。</p>' + h;
+  body.innerHTML = h;
+  body.querySelectorAll('[data-pick]').forEach(btn => {
+    btn.onclick = () => {
+      const val = btn.dataset.pick;
+      v.shopId = (val === '__none') ? '' : val;
+      saveState(); closePick(); renderVideo(); toast('已移到：' + (v.shopId ? shopName(v.shopId) : '通用'));
+    };
+  });
+  document.getElementById('pmask').classList.add('on');
+  document.getElementById('psheet').classList.add('on');
+}
+function closePick(){
+  document.getElementById('pmask').classList.remove('on');
+  document.getElementById('psheet').classList.remove('on');
+}
+document.getElementById('pmask').onclick = closePick;
+document.getElementById('psheetClose').onclick = closePick;
+
+function openShopManage(){
+  const rows = document.getElementById('shopRows');
+  const shops = state.shops || [];
+  rows.innerHTML = shops.length ? shops.map(s =>
+    '<div class="row" data-sid="' + s.id + '">' +
+      '<div class="rt"><b>' + esc(s.name) + '</b><span>' + shopVideoCount(s.id) + ' 个视频</span></div>' +
+      '<button class="rbtn" data-sact="rename">改名</button>' +
+      '<button class="rbtn danger" data-sact="del">删除</button>' +
+    '</div>'
+  ).join('') : '<p class="picktip">还没有店铺。在下面输入名字添加，比如「旗舰店」「二号店」。</p>';
+  document.getElementById('mmask').classList.add('on');
+  document.getElementById('msheet').classList.add('on');
+}
+function closeShopManage(){
+  document.getElementById('mmask').classList.remove('on');
+  document.getElementById('msheet').classList.remove('on');
+  document.getElementById('newShopName').value = '';
+}
+document.getElementById('mmask').onclick = closeShopManage;
+document.getElementById('msheetClose').onclick = closeShopManage;
+document.getElementById('msheetCancel').onclick = closeShopManage;
+
+document.getElementById('msheetAdd').onclick = () => {
+  const inp = document.getElementById('newShopName');
+  const name = inp.value.trim();
+  if(!name){ inp.focus(); return; }
+  state.shops = state.shops || [];
+  if(state.shops.some(s => s.name === name)){ toast('这个店铺名已经有了'); return; }
+  state.shops.push({ id: 'sp' + Date.now().toString(36), name: name });
+  saveState();
+  inp.value = '';
+  openShopManage();
+  renderVideo();
+  toast('已添加店铺：' + name);
+};
+
+document.getElementById('shopRows').addEventListener('click', e => {
+  const b = e.target.closest('[data-sact]');
+  if(!b) return;
+  const row = b.closest('.row');
+  const id = row.dataset.sid;
+  const s = (state.shops || []).find(x => x.id === id);
+  if(!s) return;
+  if(b.dataset.sact === 'rename'){
+    const t = prompt('修改店铺名称', s.name);
+    if(t !== null && t.trim() && t.trim() !== s.name){
+      if((state.shops || []).some(x => x.name === t.trim())){ toast('这个店铺名已经有了'); return; }
+      s.name = t.trim(); saveState(); openShopManage(); renderVideo();
+    }
+    return;
+  }
+  const n = shopVideoCount(id);
+  if(!confirm('删除店铺「' + s.name + '」？' + (n ? '\n里面的 ' + n + ' 个视频会变成「通用」，视频不会丢。' : ''))) return;
+  state.shops = (state.shops || []).filter(x => x.id !== id);
+  if(!state.removedShops) state.removedShops = [];
+  if(state.removedShops.indexOf(id) === -1) state.removedShops.push(id);
+  (state.videos || []).forEach(v => { if(v.shopId === id) v.shopId = ''; });
+  if(activeShop === id) activeShop = 'all';
+  saveState(); closeShopManage(); renderVideo(); toast('已删除店铺');
+});
+
+function fillShopSelect(){
+  const sel = document.getElementById('vShop');
+  const shops = state.shops || [];
+  sel.innerHTML = '<option value="">通用（所有店铺可见）</option>' +
+    shops.map(s => '<option value="' + s.id + '">' + esc(s.name) + '</option>').join('') +
+    '<option value="__new">＋ 新建店铺…</option>';
+  const cur = (activeShop !== 'all' && activeShop !== 'gen') ? activeShop : '';
+  sel.value = cur;
+}
+
+/* 添加视频 */
+let vPendingFile = null;
+function openVideoSheet(){
+  vPendingFile = null;
+  document.getElementById('vTitle').value = '';
+  document.getElementById('vUrl').value = '';
+  document.getElementById('vFileName').textContent = '';
+  fillShopSelect();
+  document.getElementById('vmask').classList.add('on');
+  document.getElementById('vsheet').classList.add('on');
+}
+function closeVideoSheet(){
+  document.getElementById('vmask').classList.remove('on');
+  document.getElementById('vsheet').classList.remove('on');
+  vPendingFile = null;
+}
+document.getElementById('vsheetClose').addEventListener('click', closeVideoSheet);
+document.getElementById('vsheetCancel').addEventListener('click', closeVideoSheet);
+document.getElementById('vmask').addEventListener('click', closeVideoSheet);
+
+const vfileInput = document.createElement('input');
+vfileInput.type = 'file';
+vfileInput.accept = 'video/*';
+vfileInput.style.display = 'none';
+document.body.appendChild(vfileInput);
+document.getElementById('vPickFile').addEventListener('click', () => vfileInput.click());
+vfileInput.addEventListener('change', () => {
+  const f = vfileInput.files && vfileInput.files[0];
+  if(!f) return;
+  vPendingFile = f;
+  document.getElementById('vFileName').textContent = '已选择：' + f.name + '（' + fmtSize(f.size) + '）';
+  if(!document.getElementById('vTitle').value){
+    document.getElementById('vTitle').value = f.name.replace(/\.[^.]+$/, '');
+  }
+  vfileInput.value = '';
+});
+
+document.getElementById('vsheetSave').addEventListener('click', async () => {
+  const title = document.getElementById('vTitle').value.trim();
+  const url = document.getElementById('vUrl').value.trim();
+  if(!vPendingFile && !url){ toast('请填视频链接，或选择一个本地视频'); return; }
+  let shopId = document.getElementById('vShop').value;
+  if(shopId === '__new'){
+    const nm = prompt('新店铺名称', '');
+    if(nm === null) return;
+    if(!nm.trim()){ toast('店铺名不能为空'); return; }
+    state.shops = state.shops || [];
+    let exist = state.shops.find(s => s.name === nm.trim());
+    if(!exist){ exist = { id: 'sp' + Date.now().toString(36), name: nm.trim() }; state.shops.push(exist); }
+    shopId = exist.id;
+  }
+  const id = 'v' + Date.now();
+  if(url && !vPendingFile){
+    if(!/^https?:\/\//i.test(url)){ toast('链接要以 http/https 开头'); return; }
+    state.videos.push({ id: id, shopId: shopId, title: title || '未命名视频', type: 'url', src: url });
+  }else{
+    try{ await idbPut(id, vPendingFile); }
+    catch(e){ toast('视频存不进本机（可能空间不足），改用链接试试'); return; }
+    state.videos.push({ id: id, shopId: shopId, title: title || '未命名视频', type: 'local', size: vPendingFile.size });
+  }
+  saveState();
+  closeVideoSheet();
+  videoEdit = false;
+  if(shopId && activeShop === 'all') activeShop = shopId;
+  renderVideo();
+  toast('视频已添加');
+});
+
+function renderAll(){
+  renderLib();
+  renderVideo();
+  if(view === 'search') renderSearch();
+  if(view === 'me') renderMe();
+}
+
+/* ======================================================================
+   视图切换
+   ====================================================================== */
+function setView(v){
+  view = v;
+  document.getElementById('viewLib').style.display = v === 'lib' ? 'block' : 'none';
+  document.getElementById('viewVideo').style.display = v === 'video' ? 'block' : 'none';
+  document.getElementById('viewSearch').style.display = v === 'search' ? 'block' : 'none';
+  document.getElementById('viewMe').style.display = v === 'me' ? 'block' : 'none';
+  document.querySelectorAll('.tabbar .tab').forEach(t => t.classList.toggle('active', t.dataset.view === v));
+  document.getElementById('editBtn').style.display = (v === 'lib' || v === 'video') ? 'flex' : 'none';
+  document.getElementById('fab').style.display = ((v === 'lib' && editMode) || (v === 'video' && videoEdit)) ? 'flex' : 'none';
+  window.scrollTo({top: 0, behavior: 'auto'});
+  if(v === 'lib') renderLib();
+  if(v === 'video') renderVideo();
+  if(v === 'search'){ renderSearch(); setTimeout(()=>document.getElementById('q2').focus(), 60); }
+  if(v === 'me') renderMe();
+}
+
+/* ======================================================================
+   事件绑定
+   ====================================================================== */
+document.querySelectorAll('.tabbar .tab').forEach(t => t.addEventListener('click', () => setView(t.dataset.view)));
+
+document.getElementById('editBtn').addEventListener('click', () => {
+  if(view === 'video'){
+    videoEdit = !videoEdit;
+    renderVideo();
+    toast(videoEdit ? '视频编辑模式' : '已保存');
+    return;
+  }
+  editMode = !editMode;
+  renderLib();
+  toast(editMode ? '已进入编辑模式' : '已保存修改');
+});
+
+document.getElementById('chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip');
+  if(!b) return;
+  activeSec = b.dataset.sec;
+  renderLib();
+});
+
+function bindSearch(inputId, clearId, which){
+  const inp = document.getElementById(inputId);
+  const clr = document.getElementById(clearId);
+  inp.addEventListener('input', () => {
+    const v = inp.value.trim();
+    clr.style.display = v ? 'block' : 'none';
+    if(which === 'list'){ listQ = v; renderLib(); }
+    else { searchQ = v; renderSearch(); }
+  });
+  clr.addEventListener('click', () => {
+    inp.value = '';
+    clr.style.display = 'none';
+    if(which === 'list'){ listQ = ''; renderLib(); }
+    else { searchQ = ''; renderSearch(); }
+    inp.focus();
+  });
+}
+bindSearch('q1', 'clear1', 'list');
+bindSearch('q2', 'clear2', 'search');
+
+/* 内容区点击：复制 / 看图 / 卡片操作 */
+function onContentClick(e){
+  const ic = e.target.closest('.icopy');
+  if(ic){
+    copyImage(ic.dataset.isrc, ic);
+    return;
+  }
+  const img = e.target.closest('img[data-full]');
+  if(img){
+    openViewer(img.dataset.full);
+    return;
+  }
+  const pc = e.target.closest('.pcopy');
+  if(pc){
+    copyText(pc.dataset.copy || '', '这一段已复制');
+    pc.textContent = '已复制';
+    setTimeout(() => { pc.textContent = '复制'; }, 1200);
+    return;
+  }
+  const act = e.target.closest('[data-act]');
+  const cardEl = e.target.closest('.card');
+  if(act && cardEl){
+    const sid = cardEl.dataset.sid, cid = cardEl.dataset.cid;
+    const sec = state.sections.find(s => s.id === sid);
+    if(!sec) return;
+    const i = sec.cards.findIndex(c => c.id === cid);
+    const a = act.dataset.act;
+    if(a === 'copyall'){
+      const text = groupBlocks(sec.cards[i].body).map(blockCopyText).filter(Boolean).join('\n\n');
+      copyText(text || sec.cards[i].title);
+      return;
+    }
+    if(a === 'edit'){ openEditor(sid, cid); return; }
+    if(a === 'del'){
+      if(confirm('确定删除这条话术？\n\n「' + sec.cards[i].title + '」')){
+        sec.cards.splice(i, 1);
+        saveState(); renderLib(); toast('已删除');
+      }
+      return;
+    }
+    if(a === 'up' && i > 0){
+      const t = sec.cards[i-1]; sec.cards[i-1] = sec.cards[i]; sec.cards[i] = t;
+      saveState(); renderLib(); return;
+    }
+    if(a === 'down' && i < sec.cards.length - 1){
+      const t = sec.cards[i+1]; sec.cards[i+1] = sec.cards[i]; sec.cards[i] = t;
+      saveState(); renderLib(); return;
+    }
+    return;
+  }
+}
+document.getElementById('list').addEventListener('click', onContentClick);
+document.getElementById('sres').addEventListener('click', onContentClick);
+
+document.getElementById('viewerClose').addEventListener('click', () => document.getElementById('viewer').classList.remove('on'));
+
+/* ======================================================================
+   图片复制（写入剪贴板，粘贴即可直接发送）
+   ====================================================================== */
+let viewerSrc = '';
+function openViewer(src){
+  viewerSrc = src;
+  document.getElementById('viewerImg').src = src;
+  document.getElementById('viewer').classList.add('on');
+}
+
+function toPngBlob(blob){
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(blob);
+    const im = new Image();
+    im.onload = () => {
+      try{
+        const cv = document.createElement('canvas');
+        cv.width = im.naturalWidth;
+        cv.height = im.naturalHeight;
+        cv.getContext('2d').drawImage(im, 0, 0);
+        URL.revokeObjectURL(url);
+        cv.toBlob(b => b ? resolve(b) : reject(new Error('toBlob failed')), 'image/png');
+      }catch(err){ URL.revokeObjectURL(url); reject(err); }
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); reject(new Error('image decode failed')); };
+    im.src = url;
+  });
+}
+
+async function copyImage(src, btn){
+  const old = btn ? btn.textContent : '';
+  if(btn) btn.textContent = '处理中…';
+  const restore = () => { if(btn) btn.textContent = old || '复制图片'; };
+
+  // 先把图片抓成 PNG（剪贴板要 PNG 兼容性最好）
+  const pngPromise = (async () => {
+    const resp = await fetch(src, { mode: 'cors', cache: 'force-cache' });
+    if(!resp.ok) throw new Error('http ' + resp.status);
+    const raw = await resp.blob();
+    if(raw.type === 'image/png') return await toPngBlob(raw);
+    return await toPngBlob(raw);
+  })();
+
+  // 1) 直接写剪贴板（传 Promise，避免失去用户手势）
+  if(navigator.clipboard && window.ClipboardItem){
+    try{
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngPromise })]);
+      if(btn) btn.textContent = '已复制';
+      toast('图片已复制，去聊天框直接粘贴发送即可');
+      setTimeout(restore, 1600);
+      return;
+    }catch(err){ /* 继续走降级 */ }
+  }
+
+  // 2) 系统分享：把图片文件直接分享到千牛/微信等
+  try{
+    const blob = await pngPromise;
+    const file = new File([blob], '话术图片.png', { type: 'image/png' });
+    if(navigator.canShare && navigator.canShare({ files: [file] })){
+      await navigator.share({ files: [file] });
+      restore();
+      return;
+    }
+  }catch(err){
+    if(err && err.name === 'AbortError'){ restore(); return; }
+  }
+
+  // 3) 兜底：打开大图，长按保存到相册再发送
+  openViewer(src);
+  restore();
+  toast('长按下面大图即可保存或复制，再发送');
+}
+
+document.getElementById('viewerCopy').addEventListener('click', e => {
+  copyImage(viewerSrc, e.currentTarget);
+});
+
+/* ======================================================================
+   编辑器
+   ====================================================================== */
+let draft = null;
+
+function openEditor(sid, cid){
+  const sec = state.sections.find(s => s.id === sid);
+  if(!sec) return;
+  if(cid){
+    const card = sec.cards.find(c => c.id === cid);
+    draft = { sid: sid, cid: cid, title: card.title, body: (card.body || []).join('\n'), imgs: clone(card.imgs || []) };
+  }else{
+    draft = { sid: sid, cid: null, title: '', body: '', imgs: [] };
+  }
+  document.getElementById('sheetTitle').textContent = cid ? '编辑话术' : '新增话术';
+  document.getElementById('edTitle').value = draft.title;
+  document.getElementById('edBody').value = draft.body;
+  paintEditImgs();
+  document.getElementById('mask').classList.add('on');
+  document.getElementById('sheet').classList.add('on');
+}
+function closeSheet(){
+  document.getElementById('mask').classList.remove('on');
+  document.getElementById('sheet').classList.remove('on');
+  draft = null;
+}
+function paintEditImgs(){
+  const box = document.getElementById('edImgs');
+  let h = (draft.imgs || []).map((im, i) =>
+    '<div class="ed-img"><img src="' + esc(im.src) + '" alt=""><button class="del" data-di="' + i + '">✕</button></div>'
+  ).join('');
+  h += '<button class="add-img" id="addImg">＋ 添加图片</button>';
+  box.innerHTML = h;
+  document.getElementById('addImg').addEventListener('click', () => document.getElementById('fileInput').click());
+}
+document.getElementById('edImgs').addEventListener('click', e => {
+  const d = e.target.closest('.del');
+  if(!d || !draft) return;
+  draft.imgs.splice(Number(d.dataset.di), 1);
+  paintEditImgs();
+});
+document.getElementById('sheetClose').addEventListener('click', closeSheet);
+document.getElementById('sheetCancel').addEventListener('click', closeSheet);
+document.getElementById('mask').addEventListener('click', closeSheet);
+
+document.getElementById('sheetSave').addEventListener('click', () => {
+  if(!draft) return;
+  const title = document.getElementById('edTitle').value.trim();
+  const body = document.getElementById('edBody').value.split('\n').map(l => l.trim()).filter(Boolean);
+  if(!title && !body.length && !draft.imgs.length){ toast('内容为空，未保存'); return; }
+  const sec = state.sections.find(s => s.id === draft.sid);
+  if(draft.cid){
+    const card = sec.cards.find(c => c.id === draft.cid);
+    card.title = title || '未命名';
+    card.body = body;
+    card.imgs = draft.imgs;
+  }else{
+    sec.cards.push({ id: 'n' + Date.now(), title: title || '未命名', body: body, imgs: draft.imgs });
+  }
+  state.savedAt = Date.now();
+  saveState();
+  closeSheet();
+  editMode = false;
+  renderLib();
+  toast('已保存');
+});
+
+document.getElementById('fab').addEventListener('click', () => {
+  if(view === 'video'){ openVideoSheet(); return; }
+  const sid = activeSec === 'all' ? (state.sections[0] && state.sections[0].id) : activeSec;
+  if(!sid){ toast('没有可添加的板块'); return; }
+  openEditor(sid, null);
+});
+
+/* 图片选择 + 压缩 */
+const fileInput = document.createElement('input');
+fileInput.type = 'file';
+fileInput.accept = 'image/*';
+fileInput.id = 'fileInput';
+fileInput.style.display = 'none';
+document.body.appendChild(fileInput);
+fileInput.addEventListener('change', () => {
+  const f = fileInput.files && fileInput.files[0];
+  if(!f || !draft) return;
+  compressImage(f, dataUrl => {
+    draft.imgs.push({ src: dataUrl, cap: '' });
+    paintEditImgs();
+    toast('图片已添加，记得点保存');
+  });
+  fileInput.value = '';
+});
+function compressImage(file, cb){
+  const url = URL.createObjectURL(file);
+  const im = new Image();
+  im.onload = () => {
+    const max = 1400;
+    let w = im.width, h = im.height;
+    if(Math.max(w, h) > max){ const r = max / Math.max(w, h); w = Math.round(w * r); h = Math.round(h * r); }
+    const cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    cv.getContext('2d').drawImage(im, 0, 0, w, h);
+    URL.revokeObjectURL(url);
+    cb(cv.toDataURL('image/jpeg', 0.82));
+  };
+  im.onerror = () => { URL.revokeObjectURL(url); toast('图片读取失败'); };
+  im.src = url;
+}
+
+/* ======================================================================
+   备份 / 导入 / 导出 / 重置
+   ====================================================================== */
+function download(name, content, mime){
+  const blob = new Blob([content], {type: mime || 'application/octet-stream'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+document.getElementById('btnExport').addEventListener('click', () => {
+  const stamp = new Date();
+  const p = n => String(n).padStart(2,'0');
+  download('客服话术宝典-备份-' + stamp.getFullYear() + p(stamp.getMonth()+1) + p(stamp.getDate()) + '.json',
+    JSON.stringify(state, null, 2), 'application/json');
+  toast('备份已导出');
+});
+
+const importInput = document.createElement('input');
+importInput.type = 'file';
+importInput.accept = '.json,application/json';
+importInput.style.display = 'none';
+document.body.appendChild(importInput);
+document.getElementById('btnImport').addEventListener('click', () => importInput.click());
+importInput.addEventListener('change', () => {
+  const f = importInput.files && importInput.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const d = JSON.parse(r.result);
+      if(!d || !Array.isArray(d.sections)) throw new Error('格式不对');
+      if(!confirm('导入会覆盖当前所有内容，确定继续？')) return;
+      if(!Array.isArray(d.videos)) d.videos = [];
+      if(!Array.isArray(d.shops)) d.shops = [];
+      if(!Array.isArray(d.removedVideos)) d.removedVideos = [];
+      if(!Array.isArray(d.removedShops)) d.removedShops = [];
+      d.videos.forEach(v => { if(typeof v.shopId !== 'string') v.shopId = ''; });
+      state = d;
+      activeShop = 'all';
+      state.savedAt = Date.now();
+      saveState();
+      activeSec = 'all'; editMode = false;
+      renderAll();
+      toast('导入成功');
+    }catch(e){ alert('这个文件不是有效的备份：' + e.message); }
+  };
+  r.readAsText(f);
+  importInput.value = '';
+});
+
+document.getElementById('btnWord').addEventListener('click', () => {
+  let body = '<h1 style="text-align:center;font-size:22pt">' + esc(state.title) + ' ' + esc(state.version) + '</h1>';
+  state.sections.forEach(sec => {
+    body += '<h2 style="font-size:16pt;color:#1f5fe0;border-bottom:1px solid #ccc;padding-bottom:4px">' + esc(sec.name) + '</h2>';
+    if(sec.note) body += '<p style="color:#9a3412">' + esc(sec.note) + '</p>';
+    sec.cards.forEach(c => {
+      body += '<h3 style="font-size:13pt;margin:14pt 0 6pt">' + esc(c.title) + '</h3>';
+      (c.body || []).forEach(l => {
+        const isLabel = /^##/.test(l) || isSub(l);
+        body += '<p style="font-size:' + (isLabel ? '10pt;color:#8b94a7' : '11pt') + ';line-height:1.7;margin:0 0 6pt">' + esc(l.replace(/^##\s*/, '')) + '</p>';
+      });
+      (c.imgs || []).forEach(im => {
+        body += '<p><img src="' + esc(im.src) + '" style="max-width:100%"></p>';
+      });
+    });
+  });
+  const html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">' +
+    '<head><meta charset="utf-8"><title>' + esc(state.title) + '</title></head><body>' + body + '</body></html>';
+  download(state.title + state.version + '.doc', '\ufeff' + html, 'application/msword');
+  toast('Word 已导出（图片需联网加载）');
+});
+
+document.getElementById('btnPrint').addEventListener('click', () => {
+  toast('在打印页选择「存储为 PDF」');
+  setTimeout(() => window.print(), 400);
+});
+
+document.getElementById('btnReset').addEventListener('click', () => {
+  if(!confirm('恢复原始文档内容？\n\n你自己新增和修改的内容会被全部清除。')) return;
+  state = clone(DEFAULT_DATA);
+  localStorage.removeItem(KEY);
+  activeSec = 'all'; editMode = false; listQ = ''; searchQ = '';
+  document.getElementById('q1').value = '';
+  document.getElementById('q2').value = '';
+  renderAll();
+  toast('已恢复原始内容');
+});
+
+/* ======================================================================
+   启动
+   ====================================================================== */
+renderAll();
+setView('lib');
+</script>
+</body>
+</html>
