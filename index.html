@@ -291,7 +291,7 @@ mark{background:#fff2a8;color:inherit;border-radius:3px;padding:0 1px}
 <body>
 <div class="app">
   <header class="header">
-    <img class="h-logo" src="app-icon.png" alt="图标">
+    <img class="h-logo" src="app-icon-sm.png" alt="图标">
     <div class="h-txt">
       <span class="h-title">客服话术宝典</span>
       <span class="h-sub" id="subLine">v4.0 · 点任意一段话术即可复制</span>
@@ -495,15 +495,15 @@ mark{background:#fff2a8;color:inherit;border-radius:3px;padding:0 1px}
    数据：内容完全来自《客服话术宝典4.0》原始文档
    ====================================================================== */
 const IMG = {
-  mouseCharge: 'img-01-charging.png',
-  acc1: 'img-02-accessory.png',
-  acc2: 'img-03-accessory.png',
-  acc3: 'img-04-accessory.png',
-  acc4: 'img-05-accessory.png',
-  acc5: 'img-06-accessory.jpeg',
-  acc6: 'img-07-accessory.png',
-  acc7: 'img-08-accessory.png',
-  reviewSteps: 'img-09-review.png'
+  mouseCharge: 'img-01-charging.webp',
+  acc1: 'img-02-accessory.webp',
+  acc2: 'img-03-accessory.webp',
+  acc3: 'img-04-accessory.webp',
+  acc4: 'img-05-accessory.webp',
+  acc5: 'img-06-accessory.webp',
+  acc6: 'img-07-accessory.webp',
+  acc7: 'img-08-accessory.webp',
+  reviewSteps: 'img-09-review.webp'
 };
 
 const DEFAULT_DATA = {
@@ -1917,7 +1917,12 @@ document.getElementById('btnWord').addEventListener('click', () => {
     });
   });
   const html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">' +
-    '<head><meta charset="utf-8"><title>' + esc(state.title) + '</title></head><body>' + body + '</body></html>';
+    '<head><meta charset="utf-8"><title>' + esc(state.title) + '</title></head><body>' + body + '<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
+</body></html>';
   download(state.title + state.version + '.doc', '\ufeff' + html, 'application/msword');
   toast('Word 已导出（图片需联网加载）');
 });
