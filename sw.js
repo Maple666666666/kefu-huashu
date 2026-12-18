@@ -1,5 +1,5 @@
 /* 客服话术宝典 离线缓存 */
-const CACHE = 'kf-v5';
+const CACHE = 'kf-v6';
 const PRE = [
   './', 'index.html', 'app-icon.png',
   'img-01-charging.webp', 'img-02-accessory.webp', 'img-03-accessory.webp',
@@ -26,6 +26,26 @@ self.addEventListener('fetch', function (e) {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
   if (/\.mp4$/i.test(url.pathname)) return;
+
+  const isHTML = req.mode === 'navigate' || /\.html?$/i.test(url.pathname) || url.pathname.endsWith('/');
+
+  if (isHTML) {
+    // 页面文件：先走网络，保证一有更新立刻生效；断网时用缓存兜底
+    e.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.status === 200) {
+          const cp = res.clone();
+          caches.open(CACHE).then(function (c) { c.put('index.html', cp); });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match('index.html').then(function (hit) { return hit || caches.match('./'); });
+      })
+    );
+    return;
+  }
+
+  // 图片等静态素材：先用缓存，同时后台更新
   e.respondWith(
     caches.match(req, { ignoreSearch: true }).then(function (hit) {
       const net = fetch(req).then(function (res) {
@@ -34,9 +54,7 @@ self.addEventListener('fetch', function (e) {
           caches.open(CACHE).then(function (c) { c.put(req, cp); });
         }
         return res;
-      }).catch(function () {
-        return hit || caches.match('index.html');
-      });
+      }).catch(function () { return hit; });
       return hit || net;
     })
   );

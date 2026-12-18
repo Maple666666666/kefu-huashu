@@ -1917,12 +1917,7 @@ document.getElementById('btnWord').addEventListener('click', () => {
     });
   });
   const html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">' +
-    '<head><meta charset="utf-8"><title>' + esc(state.title) + '</title></head><body>' + body + '<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
-}
-</script>
-</body></html>';
+    '<head><meta charset="utf-8"><title>' + esc(state.title) + '</title></head><body>' + body + '</body></html>';
   download(state.title + state.version + '.doc', '\ufeff' + html, 'application/msword');
   toast('Word 已导出（图片需联网加载）');
 });
@@ -1948,6 +1943,9 @@ document.getElementById('btnReset').addEventListener('click', () => {
    ====================================================================== */
 renderAll();
 setView('lib');
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
 </script>
 </body>
 </html>
